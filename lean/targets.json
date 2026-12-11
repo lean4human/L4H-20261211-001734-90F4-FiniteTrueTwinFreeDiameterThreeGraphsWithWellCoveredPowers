@@ -24,6 +24,30 @@
           "value": "本问考察直径为三、无真孪生且每个正整数次幂均良覆盖的图是否只有有限多个同构类。七环的均匀独立膨胀给出顶点数无上界的此类图。"
         }
       },
+      "review": {
+        "boundary_cases": "Graphs of order zero or one cannot have diameter three. The first positive power is included and the third and higher powers are complete. Qualifying graphs may have false twins.",
+        "correspondence": {
+          "conclusion": "The conclusion asks for a finite family of qualifying simple graphs, with every qualifying graph isomorphic to at least one member.",
+          "correspondence": "Relabeling on standard finite vertex sets preserves all conditions. Complementation gives the independent-set form of well-coveredness, and an equivalence preserving and reflecting adjacency gives graph isomorphism.",
+          "definitions": "The source uses shortest-path distance, the inclusive distance threshold for powers on the same vertices, minimal vertex covers for well-coveredness, and adjacency with equal closed neighborhoods for true twins.",
+          "hypotheses": "The graph is finite, connected and simple, with diameter exactly three, free of true twins and well-covered in every positive integer power.",
+          "reviewer": "site-review-JYayyMr1JLz1zkLtZg4ZguwAYg_uEI-Y7knrTsGFUMw",
+          "scope": "The preceding diameter bound ranges over all diameters and is registered separately. The second subquestion specifies diameter three and asks about the number of graph types, independently of that bound.",
+          "source_statement": "The second subquestion of Question 3.9 asks whether diameter three and absence of true twins permit only finitely many isomorphism classes of finite connected simple graphs with well-covered positive powers."
+        },
+        "dependencies": "The frozen target uses Mathlib simple graphs, distances and diameters. Its power relation, maximal independent set, twin exclusion and family of representatives are given explicitly.",
+        "domains": "Graph orders are natural numbers and all finite vertices are represented on standard finite types. Positive integer exponents are represented by natural exponents at least one.",
+        "evidence": {
+          "audit_sha256": "c0cca3e16dc749e44ac8b6e381b74a9927497b6d6878ddc4c26c9f207aa84bf9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "adaef4a6fff90dc58c75aad6b5d0087220f9f498b13ffc7f0b27f4dedaf9cba2"
+        },
+        "nonvacuity": "The source offers a seven-cycle of diameter three with well-covered positive powers. The dossier records qualifying independence expansions of that graph of unbounded order.",
+        "preparer": "site-publication-dde4389d1b0da1e21fa85ba305c7c371980bc30d",
+        "reviewer": "site-review-JYayyMr1JLz1zkLtZg4ZguwAYg_uEI-Y7knrTsGFUMw",
+        "source_sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef",
+        "target_digest": "579d414a6b5a3f1f7e00ea07e141a7b2f35df33edfcc166d4464b7d6eca6fb54"
+      },
       "source": {
         "authors": [
           "My Hanh Pham",
@@ -35,7 +59,7 @@
         "revision": "dde4389d1b0da1e21fa85ba305c7c371980bc30d",
         "sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "579d414a6b5a3f1f7e00ea07e141a7b2f35df33edfcc166d4464b7d6eca6fb54"
     }
   }

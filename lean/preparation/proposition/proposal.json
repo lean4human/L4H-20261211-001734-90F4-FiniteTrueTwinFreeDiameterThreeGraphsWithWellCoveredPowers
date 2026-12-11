@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finite connected simple graphs $G$ such that $\\operatorname{diam}(G)=3$",
+      "id": "finite-connected-diameter-three",
+      "lean_fragment": "    G.Connected ∧ G.diam = 3 ∧ noTrueTwins ∧ allPowersWellCovered",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $d\\ge 1$, the power $G^d$ has vertex set $V(G)$ and joins two distinct vertices exactly when their distance in $G$ is at most $d$.",
+      "id": "positive-powers",
+      "lean_fragment": "    let allPowersWellCovered : Prop :=\n      ∀ d : ℕ, 1 ≤ d →\n        let powerAdj (u v : Fin n) : Prop := u ≠ v ∧ G.dist u v ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is well-covered if all inclusion-minimal vertex covers have the same cardinality. Equivalently, all inclusion-maximal independent sets have the same cardinality.",
+      "id": "well-covered",
+      "lean_fragment": "        let maximalIndependent (I : Finset (Fin n)) : Prop :=\n          (∀ u ∈ I, ∀ v ∈ I, u ≠ v → ¬ powerAdj u v) ∧\n          (∀ v ∉ I, ∃ u ∈ I, powerAdj v u)\n        ∀ I J : Finset (Fin n),\n          maximalIndependent I → maximalIndependent J → I.card = J.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two vertices are true twins if they are adjacent and their closed neighborhoods are equal. The closed neighborhood of a vertex consists of the vertex itself and all its neighbors.",
+      "id": "absence-of-true-twins",
+      "lean_fragment": "    let closedNeighborhood (u w : Fin n) : Prop := w = u ∨ G.Adj u w\n    let noTrueTwins : Prop :=\n      ∀ u v : Fin n, G.Adj u v →\n        ¬ (∀ w : Fin n, closedNeighborhood u w ↔ closedNeighborhood v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many isomorphism classes of finite connected simple graphs $G$ such that $\\operatorname{diam}(G)=3$, $G$ has no true twins, and $G^d$ is well-covered for every integer $d\\ge 1$?",
+      "id": "finitely-many-isomorphism-classes",
+      "lean_fragment": "  ∃ (count : ℕ) (order : Fin count → ℕ)\n    (representative : (i : Fin count) → SimpleGraph (Fin (order i))),\n    (∀ i : Fin count, qualifies (order i) (representative i)) ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)), qualifies n G →\n        ∃ (i : Fin count) (e : Fin n ≃ Fin (order i)),\n          ∀ u v : Fin n, G.Adj u v ↔ (representative i).Adj (e u) (e v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dde4389d1b0da1e21fa85ba305c7c371980bc30d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for a finite family of qualifying representatives and requires every qualifying graph to be isomorphic to one of them. It expresses well-coveredness through the equal sizes of inclusion-maximal independent sets.",
+      "credit": "My Hanh Pham and Thanh Vu posed the question and supplied the uniform independence expansion construction and the seven-cycle example. The Trureturing dossier records the negative answer and explains the correction for the first power.",
+      "motivation": "The authors examine how strongly well-covered positive powers constrain finite connected graphs. At diameter three, they ask whether eliminating true twins leaves only finitely many graph types up to isomorphism.",
+      "statement": "Are there only finitely many isomorphism classes of finite connected simple graphs $G$ such that $\\operatorname{diam}(G)=3$, $G$ has no true twins, and $G^d$ is well-covered for every integer $d\\ge 1$?",
+      "title": "Finiteness of diameter-three graphs with well-covered powers and no true twins"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求存在一个满足全部条件的有限代表族，而且每张符合条件的图都与其中一张代表图同构。良覆盖通过所有按包含关系极大的独立集等势来表达。",
+      "credit": "My Hanh Pham 和 Thanh Vu 提出第二问，并给出均匀独立膨胀构造及七环实例。Trureturing 档案记录第二问的否定答案，并说明一次幂证明中应取满占用的纤维。",
+      "motivation": "作者研究所有正整数次幂均良覆盖这一条件对有限连通图的限制。在直径恰好为三时，他们问排除真孪生顶点后，图的同构类型是否只有有限多种。",
+      "statement": "满足下列条件的有限连通简单图 $G$ 是否只有有限多个同构类？$\\operatorname{diam}(G)=3$，$G$ 无真孪生顶点，且对每个整数 $d\\ge 1$，幂图 $G^d$ 都是良覆盖图。",
+      "title": "直径为三、所有正整数次幂均为良覆盖图且无真孪生的图的有限性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001734-90F4-FiniteTrueTwinFreeDiameterThreeGraphsWithWellCoveredPowers",
+  "review_scope": {
+    "boundary_cases": "Graphs of order zero or one cannot have diameter three. The first positive power is included and the third and higher powers are complete. Qualifying graphs may have false twins.",
+    "correspondence": {
+      "conclusion": "The conclusion asks for a finite family of qualifying simple graphs, with every qualifying graph isomorphic to at least one member.",
+      "correspondence": "Relabeling on standard finite vertex sets preserves all conditions. Complementation gives the independent-set form of well-coveredness, and an equivalence preserving and reflecting adjacency gives graph isomorphism.",
+      "definitions": "The source uses shortest-path distance, the inclusive distance threshold for powers on the same vertices, minimal vertex covers for well-coveredness, and adjacency with equal closed neighborhoods for true twins.",
+      "hypotheses": "The graph is finite, connected and simple, with diameter exactly three, free of true twins and well-covered in every positive integer power.",
+      "reviewer": "site-review-JYayyMr1JLz1zkLtZg4ZguwAYg_uEI-Y7knrTsGFUMw",
+      "scope": "The preceding diameter bound ranges over all diameters and is registered separately. The second subquestion specifies diameter three and asks about the number of graph types, independently of that bound.",
+      "source_statement": "The second subquestion of Question 3.9 asks whether diameter three and absence of true twins permit only finitely many isomorphism classes of finite connected simple graphs with well-covered positive powers."
+    },
+    "dependencies": "The frozen target uses Mathlib simple graphs, distances and diameters. Its power relation, maximal independent set, twin exclusion and family of representatives are given explicitly.",
+    "domains": "Graph orders are natural numbers and all finite vertices are represented on standard finite types. Positive integer exponents are represented by natural exponents at least one.",
+    "nonvacuity": "The source offers a seven-cycle of diameter three with well-covered positive powers. The dossier records qualifying independence expansions of that graph of unbounded order.",
+    "preparer": "site-publication-dde4389d1b0da1e21fa85ba305c7c371980bc30d",
+    "reviewer": "site-review-JYayyMr1JLz1zkLtZg4ZguwAYg_uEI-Y7knrTsGFUMw",
+    "source_sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef",
+    "target_digest": "579d414a6b5a3f1f7e00ea07e141a7b2f35df33edfcc166d4464b7d6eca6fb54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "My Hanh Pham",
+      "Thanh Vu"
+    ],
+    "locator": "Question 3.9, second subquestion, page 10 of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "My Hanh Pham and Thanh Vu posed the question and supplied the independence blow-up construction and the seven-cycle example. The Trureturing dossier records the negative answer and the correction to the argument for the first power.",
+    "revision": "dde4389d1b0da1e21fa85ba305c7c371980bc30d",
+    "sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef"
+  },
+  "source_digest": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef",
+  "sources": {
+    "README.md": {
+      "sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Diam\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\ndef wishpool_target_prop : Prop :=\n  let qualifies (n : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n    let closedNeighborhood (u w : Fin n) : Prop := w = u ∨ G.Adj u w\n    let noTrueTwins : Prop :=\n      ∀ u v : Fin n, G.Adj u v →\n        ¬ (∀ w : Fin n, closedNeighborhood u w ↔ closedNeighborhood v w)\n    let allPowersWellCovered : Prop :=\n      ∀ d : ℕ, 1 ≤ d →\n        let powerAdj (u v : Fin n) : Prop := u ≠ v ∧ G.dist u v ≤ d\n        let maximalIndependent (I : Finset (Fin n)) : Prop :=\n          (∀ u ∈ I, ∀ v ∈ I, u ≠ v → ¬ powerAdj u v) ∧\n          (∀ v ∉ I, ∃ u ∈ I, powerAdj v u)\n        ∀ I J : Finset (Fin n),\n          maximalIndependent I → maximalIndependent J → I.card = J.card\n    G.Connected ∧ G.diam = 3 ∧ noTrueTwins ∧ allPowersWellCovered\n  ∃ (count : ℕ) (order : Fin count → ℕ)\n    (representative : (i : Fin count) → SimpleGraph (Fin (order i))),\n    (∀ i : Fin count, qualifies (order i) (representative i)) ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)), qualifies n G →\n        ∃ (i : Fin count) (e : Fin n ≃ Fin (order i)),\n          ∀ u v : Fin n, G.Adj u v ↔ (representative i).Adj (e u) (e v)\n",
+    "state": "preparing",
+    "target_digest": "579d414a6b5a3f1f7e00ea07e141a7b2f35df33edfcc166d4464b7d6eca6fb54"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty graph, a singleton or any other graph of diameter below three is excluded by the exact diameter requirement.",
+      "clause": "finite-connected-diameter-three",
+      "conclusion": "The representatives and the graphs to be covered by them both satisfy the same domain and diameter predicate.",
+      "definitions": "Connected finite simple graphs use shortest-path distance, and their diameter is the maximum distance over vertex pairs.",
+      "dependencies": "Mathlib supplies the simple graph, connectedness and natural-valued diameter definitions used by the target.",
+      "hypotheses": "The qualifying predicate requires connectedness together with diameter exactly three.",
+      "nonvacuity": "The seven-cycle in Example 3.8 is a connected graph of diameter three with well-covered powers.",
+      "quantifiers": "The graph variable ranges over all finite orders and all simple graphs on each standard finite vertex set.",
+      "scope_and_credit": "Pham and Vu fix diameter three in the second subquestion. The first subquestion asks for an upper bound over the full class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first power is included, zero is outside the domain, and every power of exponent at least three is complete here.",
+      "clause": "positive-powers",
+      "conclusion": "Each positive power is tested for the well-covered condition on the same finite vertex type as the original graph.",
+      "definitions": "Power adjacency is the conjunction of distinct endpoints and ambient graph distance at most the exponent.",
+      "dependencies": "The distance is taken in the original graph using Mathlib, and the power relation is defined directly from that distance.",
+      "hypotheses": "The original graph is connected, so its shortest-path distances are finite for every pair of vertices.",
+      "nonvacuity": "Every admissible graph is tested at exponent one, and the seven-cycle supplies the power examples in the source.",
+      "quantifiers": "Every natural number at least one is quantified over, which enumerates exactly the positive integer exponents.",
+      "scope_and_credit": "This power condition comes from the common hypothesis of Question 3.9 and uses the authors’ Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outside-vertex criterion handles the full vertex set and treats the empty set as maximal only on an empty vertex set.",
+      "clause": "well-covered",
+      "conclusion": "Complementation exchanges the two kinds of sets. On a fixed finite vertex set the two equal-cardinality criteria are equivalent.",
+      "definitions": "The pairwise nonadjacency and outside-vertex adjacency requirements characterize inclusion-maximal independent sets.",
+      "dependencies": "Finite complementation and symmetry of the power adjacency relation justify the equivalence with the source definition.",
+      "hypotheses": "Each independent set is taken in the corresponding power graph, on the ambient finite vertex set.",
+      "nonvacuity": "Every finite graph has a maximal independent set because an independent set can be extended within a finite domain.",
+      "quantifiers": "For every positive exponent, Lean compares cardinalities for all pairs of finite maximal independent vertex sets.",
+      "scope_and_credit": "Pham and Vu state the complement correspondence in Definition 2.3 and define well-coveredness using minimal covers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adjacency excludes self-pairs in a simple graph. Nonadjacent false twins are allowed by the source and the target.",
+      "clause": "absence-of-true-twins",
+      "conclusion": "For each adjacent pair the neighborhoods differ. This is exactly the absence of true twins.",
+      "definitions": "Closed-neighborhood membership means equality to the center or adjacency to it. Pointwise equivalence is equality of the neighborhoods.",
+      "dependencies": "The definition uses adjacency from the original simple graph and does not require a test for any power graph.",
+      "hypotheses": "Only adjacent pairs are tested by the exclusion, which implements the true-twin definition in the original graph.",
+      "nonvacuity": "The cited dossier records uniform independence expansions of the seven-cycle with no true twins.",
+      "quantifiers": "Lean examines every adjacent pair of vertices and compares closed-neighborhood membership over every vertex.",
+      "scope_and_credit": "The authors define true twins in Corollary 3.5 and use that term explicitly in the second subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family would cover only an empty class. Relabeling a graph onto a standard finite vertex set does not create a new isomorphism type.",
+      "clause": "finitely-many-isomorphism-classes",
+      "conclusion": "Existence of the finite family asserts the positive finiteness claim. Every class has a representative and repeated entries are harmless.",
+      "definitions": "Each index carries an order and a graph of that order. The vertex equivalence preserves and reflects every adjacency.",
+      "dependencies": "Finite relabeling and the invariance of distance, twin status and well-covered powers under isomorphism give the correspondence.",
+      "hypotheses": "Each representative and each graph for which a representative must be found is subject to the same qualifying predicate.",
+      "nonvacuity": "The written counterexample family entered in the dossier has unbounded order, so the question tests a substantive finiteness claim.",
+      "quantifiers": "One finite indexed family must cover every qualifying graph of every finite order up to an adjacency-preserving bijection.",
+      "scope_and_credit": "The finiteness question is due to Pham and Vu. The later dossier records a negative answer, while the frozen proposition keeps the question’s positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adaef4a6fff90dc58c75aad6b5d0087220f9f498b13ffc7f0b27f4dedaf9cba2",
+  "repository": "lean4human/L4H-20261211-001734-90F4-FiniteTrueTwinFreeDiameterThreeGraphsWithWellCoveredPowers",
+  "reviewer_operation": "site-review-JYayyMr1JLz1zkLtZg4ZguwAYg_uEI-Y7knrTsGFUMw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 3.9 states the shared connected simple graph and positive-power condition before asking separately about finiteness at diameter three without true twins. The frozen statement includes all these conditions, with finiteness and distance taken as in Definitions 2.1 to 2.3 and true twins as in Corollary 3.5. A standard finite vertex set covers each finite graph up to relabeling, and a finite covering family of qualifying graphs is equivalent to finitely many isomorphism classes. The frozen target asserts that finiteness in the positive direction.",
+  "source_digest": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef",
+  "target_id": "proposition"
+}

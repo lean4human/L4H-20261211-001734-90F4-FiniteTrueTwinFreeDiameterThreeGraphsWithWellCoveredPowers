@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001734-90F4-FiniteTrueTwinFreeDiameterThreeGraphsWithWellCoveredPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there only finitely many isomorphism classes of finite connected simple graphs $G$ such that $\\operatorname{diam}(G)=3$, $G$ has no true twins, and $G^d$ is well-covered for every integer $d\\ge 1$?",
+          "title": "Finiteness of diameter-three graphs with well-covered powers and no true twins",
+          "value": "The question asks whether diameter three and the absence of true twins force a finite list of graphs with well-covered positive powers. Uniform independence blow-ups of the seven-cycle produce such graphs of unbounded order."
+        },
+        "zh": {
+          "statement": "满足下列条件的有限连通简单图 $G$ 是否只有有限多个同构类？$\\operatorname{diam}(G)=3$，$G$ 无真孪生顶点，且对每个整数 $d\\ge 1$，幂图 $G^d$ 都是良覆盖图。",
+          "title": "直径为三、所有正整数次幂均为良覆盖图且无真孪生的图的有限性",
+          "value": "本问考察直径为三、无真孪生且每个正整数次幂均良覆盖的图是否只有有限多个同构类。七环的均匀独立膨胀给出顶点数无上界的此类图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "My Hanh Pham",
+          "Thanh Vu"
+        ],
+        "locator": "Question 3.9, second subquestion, page 10 of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "My Hanh Pham and Thanh Vu posed the question and supplied the independence blow-up construction and the seven-cycle example. The Trureturing dossier records the negative answer and the correction to the argument for the first power.",
+        "revision": "dde4389d1b0da1e21fa85ba305c7c371980bc30d",
+        "sha256": "23effa611bb446bfe81f3f3d463ada4a0534da142b66558ef11942285c8541ef"
+      },
+      "state": "preparing",
+      "target_digest": "579d414a6b5a3f1f7e00ea07e141a7b2f35df33edfcc166d4464b7d6eca6fb54"
+    }
+  }
 }
